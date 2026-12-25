@@ -175,8 +175,8 @@ The token you used to run the export is never written to the file, either way.
   answers at all, it gives up after three retries.
 - Lists are read page by page, 100 objects per page, following the `next` link. Only the page number in the link is
   used; its host, scheme and path are ignored, because behind a reverse proxy or in Docker the engine often names
-  itself wrongly. Every request goes to your own `--url`, so the token cannot be sent anywhere else. A link that is
-  missing, has no page number or leads back to a page already read cuts the list short, and the export says so
+  itself wrongly. Every request goes to your own `--url`, so the token cannot be sent anywhere else. A link that
+  has no page number or leads back to a page already read cuts the list short, and the export says so
   instead of dropping data quietly.
 - The token is sent only to the host you gave, over HTTPS (plain HTTP only for localhost or with `--allow-http`).
   Redirects are never followed. The token is never written to the file or shown in error messages.
