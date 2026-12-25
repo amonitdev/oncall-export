@@ -12,6 +12,13 @@ def client(api: FakeApi, **kw):
     return Client(token=TOKEN, base_url=api.host, transport=api, sleep=sleeps.append, **kw), sleeps
 
 
+def _with_next(body, host, path):
+    """Rewrite a page's next link to name another host and path, keeping its query."""
+    if body["next"]:
+        body["next"] = host + path + "?" + body["next"].split("?", 1)[1]
+    return body
+
+
 def page(results, nxt=None, count=None):
     return {"count": len(results) if count is None else count, "next": nxt, "previous": None, "results": results}
 
@@ -194,39 +201,40 @@ class PagingTest(unittest.TestCase):
         self.assertEqual([q.get("page") for _p, q, _h in api.calls], [None, "2", "3"])
         self.assertEqual(api.calls[0][1]["perpage"], str(PAGE_SIZE))
 
-    def test_next_on_another_host_is_not_followed_and_reported(self):
-        routes, everyone = self.pages(5, nxt_host="https://evil.example.net")
-        api = FakeApi(routes)
-        c, _ = client(api)
-        listing = c.get_all("/teams/")
-        self.assertEqual(listing.items, everyone[:2])
-        self.assertEqual(len(api.calls), 1)
-        self.assertIn("different host (evil.example.net)", listing.problems[0])
+    def test_the_host_scheme_and_path_of_next_are_ignored(self):
+        # Behind a reverse proxy or in Docker the engine names itself oddly; nothing may leave --url.
+        for nxt_host, prefix in (
+            ("https://evil.example.net", "/api/v1"),
+            ("http://oncall-engine:8080", "/api/v1"),
+            ("http://oncall.example.com", "/api/v1"),
+            ("", "/api/v1"),
+            ("https://ONCALL.example.com", "/api/v1"),
+        ):
+            routes, everyone = self.pages(5)
+            routes = {rf"/api/v1/teams/": lambda p, q, r=routes[r"/api/v1/teams/"]: _with_next(r(p, q), nxt_host, "/internal/other/prefix/teams/")}
+            api = FakeApi(routes)  # asserts every request goes to https://oncall.example.com
+            c, _ = client(api)
+            listing = c.get_all("/teams/")
+            self.assertEqual(listing.items, everyone, nxt_host)
+            self.assertEqual(listing.problems, [])
+            self.assertEqual(set(api.paths()), {"/api/v1/teams/"})
+            self.assertEqual([q.get("page") for _p, q, _h in api.calls], [None, "2", "3"])
 
-    def test_next_is_requested_on_the_users_own_origin(self):
-        # An internal name or plain http in a link must not change where the token goes.
-        routes, everyone = self.pages(5, nxt_host="http://oncall.example.com:8080")
-        api = FakeApi(routes)  # asserts every request goes to https://oncall.example.com
-        c, _ = client(api)
-        listing = c.get_all("/teams/")
-        self.assertEqual(listing.items, everyone)
-
-    def test_host_names_compare_case_insensitively(self):
-        routes, everyone = self.pages(3, nxt_host="https://ONCALL.example.com")
-        c, _ = client(FakeApi(routes))
+    def test_a_different_path_prefix_in_next_is_ignored(self):
+        routes, everyone = self.pages(5, prefix="/oncall/api/v1")
+        routes = {r"/oncall/api/v1/teams/": lambda p, q, r=routes[r"/oncall/api/v1/teams/"]: _with_next(r(p, q), "http://engine:8080", "/api/v1/teams/")}
+        api = FakeApi(routes, host="https://x.grafana.net")
+        c = Client(token=TOKEN, base_url="https://x.grafana.net/oncall", transport=api, sleep=lambda _s: None)
         self.assertEqual(c.get_all("/teams/").items, everyone)
+        self.assertEqual(set(api.paths()), {"/oncall/api/v1/teams/"})
 
-    def test_relative_next_is_fine(self):
-        routes, everyone = self.pages(3, nxt_host="")
-        c, _ = client(FakeApi(routes))
-        self.assertEqual(c.get_all("/teams/").items, everyone)
-
-    def test_next_must_stay_inside_the_api(self):
-        api = FakeApi({r"/api/v1/teams/": page([{"id": "a"}], f"{HOST}/admin/secrets/")})
-        c, _ = client(api)
-        listing = c.get_all("/teams/")
-        self.assertEqual(len(api.calls), 1)
-        self.assertIn("does not point into the OnCall API", listing.problems[0])
+    def test_a_next_without_a_query_or_not_a_string_stops_with_a_warning(self):
+        for nxt in (f"{HOST}/api/v1/teams/", 7):
+            api = FakeApi({r"/api/v1/teams/": page([{"id": "a"}], nxt, count=2)})
+            c, _ = client(api)
+            listing = c.get_all("/teams/")
+            self.assertEqual(len(api.calls), 1)
+            self.assertIn("next-page link", listing.problems[0])
 
     def test_works_below_a_path_prefix(self):
         routes, everyone = self.pages(5, prefix="/oncall/api/v1", nxt_host="https://x.grafana.net")

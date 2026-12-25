@@ -40,7 +40,7 @@ Things the documentation leaves open or gets wrong, and how the exporter copes:
 
 - **Paging:** every list is documented as paged with `count`, `next`, `previous`, `results`. The current documentation
   adds `page` and `perpage` (capped at 100); the older one does not mention them. The tool asks for `perpage=100`
-  (older versions can ignore it) and follows `next`, only on the host it was given.
+  (older versions can ignore it) and follows `next`, using only its query and always on the URL it was given (a server behind a proxy often puts an internal host or path in the link).
 - **Rate limit:** the older documentation says 300 requests per API key per 5 minutes, the current one per minute.
   The documentation names no `Retry-After`; the tool honours one if it is sent and otherwise backs off 1, 2, 4 ... 60 s.
 - **Authentication:** the older documentation sends a service account token as the bare `Authorization` value plus

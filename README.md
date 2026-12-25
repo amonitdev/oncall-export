@@ -12,10 +12,11 @@ It only reads. It sends GET requests and nothing else, and changes nothing in On
 
 > **Self-hosted OnCall up to 1.16.11 has CVE-2026-63087.** What it means and what to do:
 > [our write-up](https://www.amonit.dev/blog/grafana-oncall-oss-archived/#security-cve-2026-63087-and-what-to-do-about-it).
-> Appwrite maintains a fork: [appwrite/grafana-oncall](https://github.com/appwrite/grafana-oncall).
+> Appwrite maintains [a fork](https://github.com/appwrite/grafana-oncall) whose release notes say
+> [v1.24.4](https://github.com/appwrite/grafana-oncall/releases/tag/v1.24.4) fixed it. We haven't tested the fork.
 
-Made by the [Amonit](https://www.amonit.dev) team, free under the MIT license. Not affiliated with Grafana Labs;
-Grafana and OnCall are their trademarks.
+Made by the [Amonit](https://www.amonit.dev) team, free under the MIT license. Not affiliated with Grafana Labs.
+Grafana is a trademark of Grafana Labs.
 
 **Status: tested against the example responses in OnCall's API documentation, not yet against a live OnCall
 instance.** We have none. Reports from real instances are welcome, see [Reporting a problem](CONTRIBUTING.md).
@@ -172,9 +173,11 @@ The token you used to run the export is never written to the file, either way.
   else 1, 2, 4 ... 60 seconds) and tries again, for about five minutes, before giving up. A small instance needs
   about 15 requests plus one per user (for notification rules) and one per schedule with `--final-shifts`. If nothing
   answers at all, it gives up after three retries.
-- Lists are read page by page, 100 objects per page, following the `next` link. The link is only used if it names the
-  same host as `--url`, and the request is always sent to your own `--url`, whatever the link says. If a link points
-  elsewhere the list is cut short and the export says so instead of dropping data quietly.
+- Lists are read page by page, 100 objects per page, following the `next` link. Only the page number in the link is
+  used; its host, scheme and path are ignored, because behind a reverse proxy or in Docker the engine often names
+  itself wrongly. Every request goes to your own `--url`, so the token cannot be sent anywhere else. A link that is
+  missing, has no page number or leads back to a page already read cuts the list short, and the export says so
+  instead of dropping data quietly.
 - The token is sent only to the host you gave, over HTTPS (plain HTTP only for localhost or with `--allow-http`).
   Redirects are never followed. The token is never written to the file or shown in error messages.
 - The file holds names, e-mail addresses and Slack ids. It is created readable only by you (`0600`); keep it

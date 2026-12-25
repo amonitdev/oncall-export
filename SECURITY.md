@@ -23,13 +23,14 @@ Only the latest release gets fixes.
 
 - The token reaching anything other than the host given as `--url` (or the `X-Grafana-URL` header's value, which is
   only sent as a header to that host), a downgrade to plain HTTP without `--allow-http`, or the token ending up in the
-  output file, in error messages, or in logs.
+  output file, in error messages, or in logs. This includes a `next` link in a response steering a request elsewhere;
+  only its query is used.
 - Anything but a GET request being sent.
 - Secrets from OnCall (integration URLs, webhook credentials, iCal URLs, phone numbers) ending up in the output file
   although `--keep-secrets` was not given.
 - The output file being created readable by other users.
 - A malicious or compromised API response causing anything beyond a failed export (code execution, writing outside
-  the chosen output file, terminal escape injection, following a link to another host).
+  the chosen output file, terminal escape injection, a request made on the strength of a link in a response).
 
 ## Handling the export file
 

@@ -223,7 +223,7 @@ class PartialExportTest(unittest.TestCase):
         routes[r"/api/v1/teams/"] = teams
         doc, _ = run(routes)
         warnings = " ".join(doc["export"]["warnings"])
-        self.assertIn("different host", warnings)
+        self.assertIn("link back", warnings)
         self.assertIn("were not objects", warnings)
         self.assertEqual(len(doc["teams"]), 1)
 

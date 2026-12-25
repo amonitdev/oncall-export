@@ -1,9 +1,9 @@
 """A small read-only client for the Grafana OnCall HTTP API (``/api/v1``).
 
 Only GET requests, only to the host the user named, never following redirects.
-Lists are paged: the ``next`` link of a page is followed only when it points at the
-same host name the user gave, and the request always goes to the user's own origin
-(scheme, host, port), so a ``next`` that says ``http://`` or an internal name can
+Lists are paged: from the ``next`` link of a page only its query is used, and it is
+sent to the URL of the page just read (the user's own). The host, scheme and path in
+the link are ignored, so a ``next`` that says ``http://`` or an internal name can
 never send the token somewhere else or downgrade it to plain HTTP.
 
 Retries: on HTTP 429, HTTP 5xx and connection errors the client waits (``Retry-After``
@@ -241,7 +241,7 @@ class Client:
                 listing.items.append(item)
             if not nxt:
                 break
-            url_or_none = self._follow(nxt, listing.problems)
+            url_or_none = self._follow(nxt, url, listing.problems)
             if url_or_none is None:
                 break
             url = url_or_none
@@ -251,27 +251,25 @@ class Client:
             listing.problems.append(f"OnCall reported {total} objects but {len(listing.items)} were read (changed during the export?).")
         return listing
 
-    def _follow(self, nxt: Any, problems: list[str]) -> str | None:
-        """The URL to request for a ``next`` link, or None (with the reason in ``problems``)."""
+    def _follow(self, nxt: Any, current: str, problems: list[str]) -> str | None:
+        """The URL for a ``next`` link, or None (with the reason in ``problems``).
+
+        Only the query of the link is used. The host, scheme and path of a link are what the
+        server believes its own address is, which behind a reverse proxy or in Docker is often
+        an internal name; the request is built from the URL just read (the user's own).
+        """
         if not isinstance(nxt, str):
             problems.append("the next-page link is not a string; the list may be incomplete.")
             return None
         try:
-            parts = urllib.parse.urlsplit(nxt)
-            hostname = parts.hostname
+            query = urllib.parse.urlsplit(nxt).query
         except ValueError:
             problems.append("the next-page link is not a valid URL; the list may be incomplete.")
             return None
-        if hostname is not None and hostname != self._hostname:
-            problems.append(
-                f"the next-page link points to a different host ({_safe(hostname)}), which is not followed; the list is incomplete. "
-                "Use the address OnCall gives out its links under as --url."
-            )
+        if not query:
+            problems.append("the next-page link has no query (page number); the list may be incomplete.")
             return None
-        if not parts.path.startswith(self._api_root):
-            problems.append("the next-page link does not point into the OnCall API of --url; the list may be incomplete.")
-            return None
-        return self._origin + parts.path + ("?" + parts.query if parts.query else "")
+        return current.split("?", 1)[0] + "?" + query
 
     # -- errors ------------------------------------------------------------------------
 
