@@ -1,0 +1,46 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "OH3V5FYQEYJ6M",
+      "name": "Demo single event",
+      "type": "single_event",
+      "team_id": null,
+      "time_zone": null,
+      "level": 0,
+      "start": "2020-09-10T08:00:00",
+      "duration": 10800,
+      "users": [
+        "U4DNY931HHJS5"
+      ]
+    },
+    {
+      "id": "O9WTH7CKM3KZW",
+      "name": "Demo recurrent event",
+      "type": "recurrent_event",
+      "team_id": null,
+      "time_zone": null,
+      "level": 0,
+      "start": "2020-09-10T16:00:00",
+      "duration": 10800,
+      "frequency": "weekly",
+      "interval": 2,
+      "week_start": "SU",
+      "by_day": [
+        "MO",
+        "WE",
+        "FR"
+      ],
+      "by_month": null,
+      "by_monthday": null,
+      "users": [
+        "U4DNY931HHJS5"
+      ]
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

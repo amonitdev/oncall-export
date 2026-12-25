@@ -1,0 +1,26 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "E3GA6SJETWWJS",
+      "escalation_chain_id": "F5JU6KJET33FE",
+      "position": 0,
+      "type": "wait",
+      "duration": 60
+    },
+    {
+      "id": "E5JJTU52M5YM4",
+      "escalation_chain_id": "F5JU6KJET33FE",
+      "position": 1,
+      "type": "notify_person_next_each_time",
+      "persons_to_notify_next_each_time": [
+        "U4DNY931HHJS5"
+      ]
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

@@ -1,0 +1,34 @@
+{
+  "count": 2,
+  "current_page_number": 1,
+  "next": null,
+  "page_size": 50,
+  "previous": null,
+  "results": [
+    {
+      "benefactor": "UWJWIN8MQ1GYL",
+      "beneficiary": "UCGEIXI1MR1NZ",
+      "created_at": "2023-08-07T18:44:15.249679Z",
+      "description": "Taking a few days off.",
+      "id": "SSRK2EH2TR6E4F9",
+      "schedule": "SRZZFY1QI9FLL",
+      "status": "taken",
+      "swap_end": "2024-09-29T03:00:18.000000Z",
+      "swap_start": "2024-09-26T03:00:18.000000Z",
+      "updated_at": "2024-08-07T18:44:15.249960Z"
+    },
+    {
+      "benefactor": null,
+      "beneficiary": "UWJWIN8MQ1GYL",
+      "created_at": "2023-08-11T19:20:17.064677Z",
+      "description": "Anyone to cover my shifts?",
+      "id": "SSRG1TDNBMJQ1NC",
+      "schedule": "SRJWJCMKD68AL",
+      "status": "open",
+      "swap_end": "2026-07-19T22:00:00.000000Z",
+      "swap_start": "2026-06-11T00:00:00.000000Z",
+      "updated_at": "2023-08-11T19:20:17.064922Z"
+    }
+  ],
+  "total_pages": 1
+}

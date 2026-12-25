@@ -1,0 +1,14 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "name": "meow_channel",
+      "slack_id": "MEOW_SLACK_ID"
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

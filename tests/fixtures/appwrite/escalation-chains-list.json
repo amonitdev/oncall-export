@@ -1,0 +1,15 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "F5JU6KJET33FE",
+      "name": "default",
+      "team_id": null
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

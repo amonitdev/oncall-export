@@ -1,0 +1,28 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "U4DNY931HHJS5",
+      "grafana_id": 456,
+      "email": "public-api-demo-user-1@grafana.com",
+      "slack": {
+        "user_id": "UALEXSLACKDJPK",
+        "team_id": "TALEXSLACKDJPK"
+      },
+      "username": "alex",
+      "role": "admin",
+      "timezone": "UTC",
+      "teams": [
+        "TAAM1K1NNEHAG"
+      ],
+      "is_phone_number_verified": true,
+      "phone_number": "+12345678901",
+      "phone_number_status": "available"
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 100,
+  "total_pages": 1
+}

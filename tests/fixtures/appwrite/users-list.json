@@ -1,0 +1,27 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "U4DNY931HHJS5",
+      "grafana_id": 456,
+      "email": "public-api-demo-user-1@grafana.com",
+      "slack": [
+        {
+          "user_id": "UALEXSLACKDJPK",
+          "team_id": "TALEXSLACKDJPK"
+        }
+      ],
+      "username": "alex",
+      "role": "admin",
+      "timezone": "UTC",
+      "teams": [
+        "TAAM1K1NNEHAG"
+      ]
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 100,
+  "total_pages": 1
+}

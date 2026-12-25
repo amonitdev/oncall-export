@@ -1,0 +1,70 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "CFRPV98RPR1U8",
+      "name": "Grafana :blush:",
+      "team_id": null,
+      "link": "{{API_URL}}/integrations/v1/grafana/mReAoNwDm0eMwKo1mTeTwYo/",
+      "inbound_email": null,
+      "maintenance_mode": null,
+      "maintenance_started_at": null,
+      "maintenance_end_at": null,
+      "security": [],
+      "acknowledge_timeout": null,
+      "type": "grafana",
+      "default_route": {
+        "id": "RVBE4RKQSCGJ2",
+        "escalation_chain_id": "F5JU6KJET33FE",
+        "slack": {
+          "channel_id": "CH23212D"
+        }
+      },
+      "templates": {
+        "grouping_key": null,
+        "resolve_signal": null,
+        "acknowledge_signal": null,
+        "source_link": null,
+        "slack": {
+          "title": null,
+          "message": null,
+          "image_url": null
+        },
+        "web": {
+          "title": null,
+          "message": null,
+          "image_url": null
+        },
+        "sms": {
+          "title": null
+        },
+        "phone_call": {
+          "title": null
+        },
+        "telegram": {
+          "title": null,
+          "message": null,
+          "image_url": null
+        },
+        "mobile_app": {
+          "title": null,
+          "message": null
+        },
+        "email": {
+          "title": null,
+          "message": null
+        },
+        "msteams": {
+          "title": null,
+          "message": null,
+          "image_url": null
+        }
+      }
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

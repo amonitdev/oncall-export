@@ -1,0 +1,17 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "TI73TDU19W48J",
+      "grafana_id": 123,
+      "name": "my test team",
+      "email": "",
+      "avatar_url": "/avatar/3f49c15916554246daa714b9bd0ee398"
+    }
+  ],
+  "page_size": 50,
+  "current_page_number": 1,
+  "total_pages": 1
+}

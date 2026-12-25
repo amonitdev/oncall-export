@@ -1,0 +1,32 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "RIYGUJXCPFHXY",
+      "integration_id": "CFRPV98RPR1U8",
+      "escalation_chain_id": "F5JU6KJET33FE",
+      "routing_regex": "us-(east|west)",
+      "position": 0,
+      "is_the_last_route": false,
+      "slack": {
+        "channel_id": "CH23212D"
+      }
+    },
+    {
+      "id": "RVBE4RKQSCGJ2",
+      "integration_id": "CFRPV98RPR1U8",
+      "escalation_chain_id": "F5JU6KJET33FE",
+      "routing_regex": ".*",
+      "position": 1,
+      "is_the_last_route": true,
+      "slack": {
+        "channel_id": "CH23212D"
+      }
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 25,
+  "total_pages": 1
+}

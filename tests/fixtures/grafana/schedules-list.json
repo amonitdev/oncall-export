@@ -1,0 +1,57 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "SBM7DV7BKFUYU",
+      "name": "Demo schedule iCal",
+      "type": "ical",
+      "team_id": null,
+      "ical_url_primary": "https://example.com/meow_calendar.ics",
+      "ical_url_overrides": "https://example.com/meow_calendar_overrides.ics",
+      "on_call_now": [
+        "U4DNY931HHJS5"
+      ],
+      "notify_oncall_shift_freq": 1,
+      "mention_oncall_start": true,
+      "mention_oncall_next": false,
+      "notify_empty_oncall": 0,
+      "enabled_reports": [
+        1,
+        2
+      ],
+      "slack": {
+        "channel_id": "MEOW_SLACK_ID",
+        "user_group_id": "MEOW_SLACK_ID"
+      }
+    },
+    {
+      "id": "S3Z477AHDXTMF",
+      "name": "Demo schedule Calendar",
+      "type": "calendar",
+      "team_id": null,
+      "time_zone": "America/New_York",
+      "on_call_now": [
+        "U4DNY931HHJS5"
+      ],
+      "shifts": [
+        "OH3V5FYQEYJ6M",
+        "O9WTH7CKM3KZW"
+      ],
+      "ical_url_overrides": null,
+      "notify_oncall_shift_freq": 1,
+      "mention_oncall_start": true,
+      "mention_oncall_next": false,
+      "notify_empty_oncall": 3,
+      "enabled_reports": [],
+      "slack": {
+        "channel_id": "MEOW_SLACK_ID",
+        "user_group_id": "MEOW_SLACK_ID"
+      }
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

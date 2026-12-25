@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+/build/
+/dist/
+.venv/
+# exports contain personal data
+oncall-export.yaml
+oncall-export.json

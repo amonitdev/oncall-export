@@ -1,0 +1,19 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "GPFAPH7J7BKJB",
+      "type": "slack_based",
+      "slack": {
+        "id": "MEOW_SLACK_ID",
+        "name": "Meow Group",
+        "handle": "meow_group"
+      }
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}

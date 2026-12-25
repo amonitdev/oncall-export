@@ -1,0 +1,272 @@
+# Grafana OnCall configuration exported by oncall-export.
+# Secrets (integration URLs, webhook credentials, iCal URLs, phone numbers) are replaced with [redacted].
+# Contains names, e-mail addresses and Slack ids: keep it private.
+export:
+  format: oncall-export
+  version: 1
+  tool: oncall-export 0.1.0
+  exported_at: '2026-12-25T22:59:46Z'
+  api: https://oncall.example.com
+  auth: api-key
+  complete: true
+  skipped: []
+  failed: []
+  counts:
+    teams: 1
+    users: 1
+    schedules: 2
+    on_call_shifts: 2
+    shift_swaps: 2
+    escalation_chains: 1
+    integrations: 1
+    webhooks: 1
+    user_groups: 1
+    slack_channels: 1
+    personal_notification_rules: 4
+    escalation_policies: 2
+    routes: 2
+  secrets_redacted: true
+  redacted_secrets: 10
+  warnings: []
+teams:
+- id: TI73TDU19W48J
+  grafana_id: 123
+  name: my test team
+  email: ''
+  avatar_url: /avatar/3f49c15916554246daa714b9bd0ee398
+  is_sharing_resources_to_all: true
+users:
+- id: U4DNY931HHJS5
+  grafana_id: 456
+  email: public-api-demo-user-1@grafana.com
+  slack:
+    user_id: UALEXSLACKDJPK
+    team_id: TALEXSLACKDJPK
+  username: alex
+  role: admin
+  timezone: UTC
+  teams:
+  - TAAM1K1NNEHAG
+  is_phone_number_verified: true
+  phone_number: '[redacted]'
+  phone_number_status: available
+  personal_notification_rules:
+  - id: NT79GA9I7E4DJ
+    user_id: U4DNY931HHJS5
+    position: 0
+    important: false
+    type: notify_by_sms
+  - id: ND9EHN5LN1DUU
+    user_id: U4DNY931HHJS5
+    position: 1
+    duration: 300
+    important: false
+    type: wait
+  - id: NEF49YQ1HNPDD
+    user_id: U4DNY931HHJS5
+    position: 2
+    important: false
+    type: notify_by_phone_call
+  - id: NWAL6WFJNWDD8
+    user_id: U4DNY931HHJS5
+    position: 0
+    important: true
+    type: notify_by_phone_call
+schedules:
+- id: SBM7DV7BKFUYU
+  name: Demo schedule iCal
+  type: ical
+  team_id: null
+  ical_url_primary: '[redacted]'
+  ical_url_overrides: '[redacted]'
+  on_call_now:
+  - U4DNY931HHJS5
+  notify_oncall_shift_freq: 1
+  mention_oncall_start: true
+  mention_oncall_next: false
+  notify_empty_oncall: 0
+  enabled_reports:
+  - 1
+  - 2
+  slack:
+    channel_id: MEOW_SLACK_ID
+    user_group_id: MEOW_SLACK_ID
+- id: S3Z477AHDXTMF
+  name: Demo schedule Calendar
+  type: calendar
+  team_id: null
+  time_zone: America/New_York
+  on_call_now:
+  - U4DNY931HHJS5
+  shifts:
+  - OH3V5FYQEYJ6M
+  - O9WTH7CKM3KZW
+  ical_url_overrides: null
+  notify_oncall_shift_freq: 1
+  mention_oncall_start: true
+  mention_oncall_next: false
+  notify_empty_oncall: 3
+  enabled_reports: []
+  slack:
+    channel_id: MEOW_SLACK_ID
+    user_group_id: MEOW_SLACK_ID
+on_call_shifts:
+- id: OH3V5FYQEYJ6M
+  name: Demo single event
+  type: single_event
+  team_id: null
+  time_zone: null
+  level: 0
+  start: '2020-09-10T08:00:00'
+  duration: 10800
+  users:
+  - U4DNY931HHJS5
+- id: O9WTH7CKM3KZW
+  name: Demo recurrent event
+  type: recurrent_event
+  team_id: null
+  time_zone: null
+  level: 0
+  start: '2020-09-10T16:00:00'
+  duration: 10800
+  frequency: weekly
+  interval: 2
+  week_start: SU
+  by_day:
+  - MO
+  - WE
+  - FR
+  by_month: null
+  by_monthday: null
+  users:
+  - U4DNY931HHJS5
+shift_swaps:
+- benefactor: UWJWIN8MQ1GYL
+  beneficiary: UCGEIXI1MR1NZ
+  created_at: '2023-08-07T18:44:15.249679Z'
+  description: Taking a few days off.
+  id: SSRK2EH2TR6E4F9
+  schedule: SRZZFY1QI9FLL
+  status: taken
+  swap_end: '2024-09-29T03:00:18.000000Z'
+  swap_start: '2024-09-26T03:00:18.000000Z'
+  updated_at: '2024-08-07T18:44:15.249960Z'
+- benefactor: null
+  beneficiary: UWJWIN8MQ1GYL
+  created_at: '2023-08-11T19:20:17.064677Z'
+  description: Anyone to cover my shifts?
+  id: SSRG1TDNBMJQ1NC
+  schedule: SRJWJCMKD68AL
+  status: open
+  swap_end: '2026-07-19T22:00:00.000000Z'
+  swap_start: '2026-06-11T00:00:00.000000Z'
+  updated_at: '2023-08-11T19:20:17.064922Z'
+escalation_chains:
+- id: F5JU6KJET33FE
+  name: default
+  team_id: null
+  escalation_policies:
+  - id: E3GA6SJETWWJS
+    escalation_chain_id: F5JU6KJET33FE
+    position: 0
+    type: wait
+    duration: 60
+  - id: E5JJTU52M5YM4
+    escalation_chain_id: F5JU6KJET33FE
+    position: 1
+    type: notify_person_next_each_time
+    persons_to_notify_next_each_time:
+    - U4DNY931HHJS5
+integrations:
+- id: CFRPV98RPR1U8
+  name: 'Grafana :blush:'
+  team_id: null
+  link: '[redacted]'
+  inbound_email: '[redacted]'
+  maintenance_mode: null
+  maintenance_started_at: null
+  maintenance_end_at: null
+  security: []
+  acknowledge_timeout: null
+  type: grafana
+  default_route:
+    id: RVBE4RKQSCGJ2
+    escalation_chain_id: F5JU6KJET33FE
+    slack:
+      channel_id: CH23212D
+  templates:
+    grouping_key: null
+    resolve_signal: null
+    acknowledge_signal: null
+    source_link: null
+    slack:
+      title: null
+      message: null
+      image_url: null
+    web:
+      title: null
+      message: null
+      image_url: null
+    sms:
+      title: null
+    phone_call:
+      title: null
+    telegram:
+      title: null
+      message: null
+      image_url: null
+    mobile_app:
+      title: null
+      message: null
+    email:
+      title: null
+      message: null
+    msteams:
+      title: null
+      message: null
+      image_url: null
+  routes:
+  - id: RIYGUJXCPFHXY
+    integration_id: CFRPV98RPR1U8
+    escalation_chain_id: F5JU6KJET33FE
+    routing_regex: us-(east|west)
+    position: 0
+    is_the_last_route: false
+    slack:
+      channel_id: CH23212D
+  - id: RVBE4RKQSCGJ2
+    integration_id: CFRPV98RPR1U8
+    escalation_chain_id: F5JU6KJET33FE
+    routing_regex: .*
+    position: 1
+    is_the_last_route: true
+    slack:
+      channel_id: CH23212D
+webhooks:
+- id: '{{WEBHOOK_UID}}'
+  name: Demo Webhook
+  is_webhook_enabled: true
+  team: null
+  data: '{"labels" : {{ alert_payload.commonLabels | tojson()}}}'
+  username: '[redacted]'
+  password: '[redacted]'
+  authorization_header: '[redacted]'
+  trigger_template: null
+  headers: '[redacted]'
+  url: '[redacted]'
+  forward_all: false
+  http_method: POST
+  trigger_type: acknowledge
+  integration_filter:
+  - CRV8A5MXC751A
+  schedule_filter: null
+user_groups:
+- id: GPFAPH7J7BKJB
+  type: slack_based
+  slack:
+    id: MEOW_SLACK_ID
+    name: Meow Group
+    handle: meow_group
+slack_channels:
+- name: meow_channel
+  slack_id: MEOW_SLACK_ID

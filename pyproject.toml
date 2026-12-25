@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oncall-export"
+version = "0.1.0"
+description = "Export a Grafana OnCall OSS instance's teams, users, schedules, shifts, escalation chains, integrations, routes and webhooks to readable YAML or JSON. Read-only."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=5.4"]
+keywords = ["oncall", "grafana-oncall", "export", "backup", "migration", "on-call", "incident-management"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+oncall-export = "oncall_export.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

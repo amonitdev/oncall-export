@@ -1,0 +1,39 @@
+{
+  "count": 4,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": "NT79GA9I7E4DJ",
+      "user_id": "U4DNY931HHJS5",
+      "position": 0,
+      "important": false,
+      "type": "notify_by_sms"
+    },
+    {
+      "id": "ND9EHN5LN1DUU",
+      "user_id": "U4DNY931HHJS5",
+      "position": 1,
+      "duration": 300,
+      "important": false,
+      "type": "wait"
+    },
+    {
+      "id": "NEF49YQ1HNPDD",
+      "user_id": "U4DNY931HHJS5",
+      "position": 2,
+      "important": false,
+      "type": "notify_by_phone_call"
+    },
+    {
+      "id": "NWAL6WFJNWDD8",
+      "user_id": "U4DNY931HHJS5",
+      "position": 0,
+      "important": true,
+      "type": "notify_by_phone_call"
+    }
+  ],
+  "current_page_number": 1,
+  "page_size": 50,
+  "total_pages": 1
+}
